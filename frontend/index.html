@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbot Builder</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-robot"></i>
+                    <h1>AI Chatbot Builder</h1>
+                </div>
+                <nav class="nav">
+                    <button class="nav-btn active" data-tab="dashboard">
+                        <i class="fas fa-home"></i>
+                        Dashboard
+                    </button>
+                    <button class="nav-btn" data-tab="builder">
+                        <i class="fas fa-plus"></i>
+                        Create Bot
+                    </button>
+                    <button class="nav-btn" data-tab="templates">
+                        <i class="fas fa-layer-group"></i>
+                        Templates
+                    </button>
+                    <button class="nav-btn" data-tab="chat">
+                        <i class="fas fa-comments"></i>
+                        Test Chat
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <div class="dashboard-header">
+                    <h2>Your Chatbots</h2>
+                    <button class="btn btn-primary" onclick="switchTab('builder')">
+                        <i class="fas fa-plus"></i>
+                        Create New Bot
+                    </button>
+                </div>
+                <div class="chatbots-grid" id="chatbots-list">
+                    <!-- Chatbots will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Bot Builder Tab -->
+            <div id="builder" class="tab-content">
+                <div class="builder-container">
+                    <h2>Create Your AI Chatbot</h2>
+                    <form id="chatbot-form" class="chatbot-form">
+                        <div class="form-group">
+                            <label for="bot-name">Bot Name</label>
+                            <input type="text" id="bot-name" name="name" required placeholder="Enter your bot's name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bot-description">Description</label>
+                            <textarea id="bot-description" name="description" placeholder="Describe what your bot does"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bot-personality">Personality</label>
+                            <input type="text" id="bot-personality" name="personality" placeholder="e.g., Friendly and helpful">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="bot-model">AI Model</label>
+                                <select id="bot-model" name="model">
+                                    <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+                                    <option value="gpt-4">GPT-4</option>
+                                    <option value="gpt-4-turbo-preview">GPT-4 Turbo</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="bot-temperature">Creativity (Temperature)</label>
+                                <input type="range" id="bot-temperature" name="temperature" min="0" max="2" step="0.1" value="0.7">
+                                <span class="range-value">0.7</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bot-system-prompt">System Prompt</label>
+                            <textarea id="bot-system-prompt" name="system_prompt" rows="4" placeholder="You are a helpful AI assistant..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="bot-functions" name="functions_enabled" checked>
+                                Enable Function Calling
+                            </label>
+                            <small>Allow your bot to use tools like web search, calculations, etc.</small>
+                        </div>
+
+                        <div class="function-selection" id="function-selection">
+                            <label>Available Functions</label>
+                            <div class="function-grid" id="function-grid">
+                                <!-- Functions will be loaded here -->
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="resetForm()">Reset</button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i>
+                                Create Chatbot
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Templates Tab -->
+            <div id="templates" class="tab-content">
+                <div class="templates-header">
+                    <h2>Chatbot Templates</h2>
+                    <p>Start with a pre-built template and customize it to your needs</p>
+                </div>
+                <div class="templates-grid" id="templates-list">
+                    <!-- Templates will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Chat Tab -->
+            <div id="chat" class="tab-content">
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <h2>Test Your Chatbot</h2>
+                        <select id="chat-bot-select" class="bot-selector">
+                            <option value="">Select a bot to test</option>
+                        </select>
+                    </div>
+                    
+                    <div class="chat-window" id="chat-window">
+                        <div class="chat-messages" id="chat-messages">
+                            <div class="welcome-message">
+                                <i class="fas fa-robot"></i>
+                                <p>Select a chatbot to start testing!</p>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-input-area">
+                            <div class="chat-input-container">
+                                <input type="text" id="chat-input" placeholder="Type your message..." disabled>
+                                <button id="send-btn" class="send-btn" disabled>
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                            <button class="clear-chat-btn" id="clear-chat-btn" onclick="clearChat()">
+                                <i class="fas fa-trash"></i>
+                                Clear Chat
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="spinner"></div>
+        <p>Processing...</p>
+    </div>
+
+    <!-- Notifications -->
+    <div class="notifications" id="notifications"></div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
