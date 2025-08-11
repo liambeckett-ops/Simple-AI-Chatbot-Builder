@@ -315,18 +315,18 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 🙏 Acknowledgments
 
 - Built with [FastAPI](https://fastapi.tiangolo.com/) for the backend
-- Powered by [OpenAI](https://openai.com/) for AI capabilities
+- Powered by [OpenAI](https://openai.com/) for AI capabilities (requires your personal key)
 - UI inspired by modern design principles
 - Function calling system based on OpenAI's function calling API
 
 ## 📞 Support
 
-- **Issues**: [GitHub Issues](https://github.com/yourusername/ai-chatbot-builder/issues)
-- **Documentation**: [Full Documentation](https://github.com/yourusername/ai-chatbot-builder/wiki)
-- **Community**: [Discord Server](https://discord.gg/your-invite)
+- **Issues**: [GitHub Issues](https://github.com/liambeckett-ops/ai-chatbot-builder/issues)
+- **Documentation**: [Full Documentation](https://github.com/liambeckett-ops/ai-chatbot-builder/wiki)
+- **Community**: [Discord Server](https://discord.gg/thesaltoftheearth)
 
 ---
 
-**Made with ❤️ by [Your Name]**
+**Made with ❤️ by Liam Beckett**
 
 *Start building amazing AI chatbots today!*
